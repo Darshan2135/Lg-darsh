@@ -1,0 +1,33 @@
+/* Proza Libre Regular - 400 */
+
+@font-face {
+  font-family: "Proza Libre";
+  src: url("./assets/fonts/ProzaLibre-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* Proza Libre SemiBold - 600 */
+
+@font-face {
+  font-family: "Proza Libre";
+  src: url("./assets/fonts/ProzaLibre-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+}
+
+/* Proza Libre Bold - 700 */
+
+@font-face {
+  font-family: "Proza Libre";
+  src: url("./assets/fonts/ProzaLibre-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Zilla Slab";
+  src: url("./assets/fonts/ZillaSlab-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+}
