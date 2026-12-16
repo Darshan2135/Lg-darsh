@@ -1,35 +1,24 @@
 import { useState } from "react";
 
-import {
-  Box,
-  ButtonBase,
-  Menu,
-  MenuItem,
-  Typography,
-} from "@mui/material";
+import { Box, ButtonBase, Menu, MenuItem, Typography } from "@mui/material";
 
 import type { MouseEvent } from "react";
 
-import CustomAvatar from "../../atoms/avatar/customavatar";
+import CustomAvatar from "../../atoms/CustomAvatar/CustomAvatar";
 import chevronAsset from "../../../assets/images/Header/down.svg";
+import { userProfileStyles } from "../../../themes/theme/components/userProfile";
 
 type UserProfileProps = {
   initials: string;
   name: string;
 };
 
-export default function userprofile({
-  initials,
-  name,
-}: UserProfileProps) {
-  const [anchorEl, setAnchorEl] =
-    useState<HTMLElement | null>(null);
+export default function UserProfile({ initials, name }: UserProfileProps) {
+  const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 
   const isOpen = Boolean(anchorEl);
 
-  const handleOpen = (
-    event: MouseEvent<HTMLElement>
-  ) => {
+  const handleOpen = (event: MouseEvent<HTMLElement>) => {
     setAnchorEl(event.currentTarget);
   };
 
@@ -44,47 +33,17 @@ export default function userprofile({
         aria-label={`${name} profile menu`}
         aria-haspopup="menu"
         aria-expanded={isOpen}
-        sx={{
-          display: "flex",
-          alignItems: "center",
-          gap: 1,
-          borderRadius: "24px",
-          backgroundColor: "#F8F3FF",
-          padding: "6px 10px",
-        }}
+        sx={userProfileStyles.trigger}
       >
         <CustomAvatar initials={initials} />
 
-        <Typography
-          sx={{
-            fontFamily: '"Proza Libre", sans-serif',
-            fontSize: "12px",
-            fontWeight: 600,
-            color: "#240D3F",
-          }}
-        >
-          {name}
-        </Typography>
+        <Typography sx={userProfileStyles.name}>{name}</Typography>
 
-        <Box
-          component="img"
-          src={chevronAsset}
-          alt=""
-          sx={{
-            width: 12,
-            height: 12,
-          }}
-        />
+        <Box component="img" src={chevronAsset} alt="" sx={userProfileStyles.chevron} />
       </ButtonBase>
 
-      <Menu
-        anchorEl={anchorEl}
-        open={isOpen}
-        onClose={handleClose}
-      >
-        <MenuItem onClick={handleClose}>
-          {name}
-        </MenuItem>
+      <Menu anchorEl={anchorEl} open={isOpen} onClose={handleClose}>
+        <MenuItem onClick={handleClose}>{name}</MenuItem>
       </Menu>
     </>
   );

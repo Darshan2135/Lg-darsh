@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
-import SectionText from "./sectiontext";
+import SectionText from "./SectionText";
 
 const meta = {
   title: "Components/Atoms/SectionText",

@@ -21,6 +21,25 @@ export const inputFieldOverrides: Components<Theme>["MuiOutlinedInput"] = {
         opacity: 0.6,
       },
       "&.message-textarea": messageTextareaStyles,
+      // ==========================================
+      // ERROR INPUT STATE
+      // ==========================================
+
+      "&.Mui-error": {
+        backgroundColor: "#FF404017",
+
+        "& .MuiOutlinedInput-notchedOutline": {
+          border: "2px solid #FE6060",
+        },
+
+        "&:hover .MuiOutlinedInput-notchedOutline": {
+          border: "2px solid #FE6060",
+        },
+
+        "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
+          border: "2px solid #FE6060",
+        },
+      },
     },
     input: {
       padding: "0px 14px",

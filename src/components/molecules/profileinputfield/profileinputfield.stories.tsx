@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import PersonOutlineIcon from "@mui/icons-material/PersonOutlined";
 
-import ProfileInputField from "./profileinputfield";
+import ProfileInputField from "./ProfileInputField";
 
 const meta = {
   title: "Components/Molecules/ProfileInputField",
@@ -100,5 +100,16 @@ export const MobilePhone: Story = {
     defaultValue: "+9198......4321",
     disabled: true,
     helperText: "Phone changes are not supported",
+  },
+};
+
+//Error
+export const ErrorState: Story = {
+  args: {
+    id: "email-error",
+    label: "Email",
+    value: "anita@",
+    errorMessage: "Enter a valid email address",
+    icon: <PersonOutlineIcon />,
   },
 };

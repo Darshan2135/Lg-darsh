@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import NotificationBell from "./notificationbell";
+import NotificationBell from "./NotificationBell";
 
 const meta = {
   title: "Components/Atoms/NotificationBell",

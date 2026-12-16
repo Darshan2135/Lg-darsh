@@ -1,0 +1,45 @@
+export const headerStyles = {
+  root: {
+    width: "100%",
+    minHeight: "74.8px",
+    backgroundColor: "#FFFFFF",
+    border: "1px solid #E6DCF5",
+    borderRadius: "12px",
+    display: "flex",
+    alignItems: "center",
+    padding: "12px 24px",
+    boxSizing: "border-box",
+    gap: 2,
+    flexWrap: { xs: "wrap", md: "nowrap" },
+  },
+  logo: {
+    width: "51.36px",
+    height: "46.25px",
+    flexShrink: 0,
+  },
+  navigation: {
+    display: "flex",
+    alignItems: "center",
+    gap: "8px",
+    marginLeft: { xs: 0, md: "18px" },
+    flexWrap: "wrap",
+  },
+  navButton: {
+    padding: "8px 14px",
+    borderRadius: "22px",
+    fontFamily: '"Proza Libre", sans-serif',
+    fontSize: "12px",
+    fontWeight: 600,
+    letterSpacing: "0.5px",
+    color: "#240D3F",
+    "&:hover": {
+      backgroundColor: "#F8F3FF",
+    },
+  },
+  actions: {
+    marginLeft: "auto",
+    display: "flex",
+    alignItems: "center",
+    gap: "32px",
+  },
+};

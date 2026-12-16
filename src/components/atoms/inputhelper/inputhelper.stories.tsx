@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import InputHelper from "./inputhelper";
+import InputHelper from "./InputHelper";
 
 const meta = {
   title: "Components/Atoms/InputHelper",

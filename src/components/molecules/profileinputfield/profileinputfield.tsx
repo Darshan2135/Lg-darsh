@@ -2,16 +2,17 @@ import { Box, InputAdornment } from "@mui/material";
 import type { ReactNode } from "react";
 import type { TextFieldProps } from "@mui/material/TextField";
 
-import CustomLabel from "../../atoms/labels/customlabel";
-import CustomInput from "../../atoms/input/custominput";
-import InputHelper from "../../atoms/inputhelper/inputhelper";
-
+import CustomLabel from "../../atoms/CustomLabel/CustomLabel";
+import CustomInput from "../../atoms/CustomInput/CustomInput";
+import InputHelper from "../../atoms/InputHelper/InputHelper";
+import { profileInputFieldStyles } from "../../../themes/theme";
 
 type ProfileInputFieldProps = {
   id: string;
   label: string;
   placeholder?: string;
   helperText?: string;
+  errorMessage?: string;
   icon?: ReactNode;
   required?: boolean;
   disabled?: boolean;
@@ -25,6 +26,7 @@ export default function ProfileInputField({
   label,
   placeholder,
   helperText,
+  errorMessage,
   icon,
   required = false,
   disabled = false,
@@ -33,14 +35,7 @@ export default function ProfileInputField({
   onChange,
 }: ProfileInputFieldProps) {
   return (
-    <Box
-      sx={{
-        display: "flex",
-        flexDirection: "column",
-        gap: 1,
-        width: 280,
-      }}
-    >
+    <Box sx={profileInputFieldStyles.container}>
       <CustomLabel htmlFor={id} required={required}>
         {label}
       </CustomLabel>
@@ -53,22 +48,26 @@ export default function ProfileInputField({
         value={value}
         defaultValue={defaultValue}
         onChange={onChange}
+        error={Boolean(errorMessage)}
         slotProps={{
           input: {
             startAdornment: icon ? (
-              <InputAdornment position="start"
-              sx={{
-                marginRight: "1px",
-             }}>
+              <InputAdornment position="start" sx={profileInputFieldStyles.inputAdornment}>
                 {icon}
               </InputAdornment>
             ) : undefined,
           },
+          htmlInput: {
+            "aria-describedby": errorMessage || helperText ? `${id}-helper` : undefined,
+            "aria-invalid": Boolean(errorMessage),
+          },
         }}
       />
 
-      {helperText && (
-        <InputHelper>{helperText}</InputHelper>
+      {(errorMessage || helperText) && (
+        <InputHelper id={`${id}-helper`} error={Boolean(errorMessage)}>
+          {errorMessage || helperText}
+        </InputHelper>
       )}
     </Box>
   );

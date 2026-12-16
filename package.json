@@ -7,6 +7,8 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
+    "format": "prettier --write \"{src,.storybook}/**/*.{ts,tsx,css,json,md,html}\" \"*.{ts,tsx,css,json,md,html}\"",
+    "format:check": "prettier --check \"{src,.storybook}/**/*.{ts,tsx,css,json,md,html}\" \"*.{ts,tsx,css,json,md,html}\"",
     "preview": "vite preview",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build"
@@ -33,6 +35,7 @@
     "@vitest/coverage-v8": "latest",
     "oxlint": "^1.94.0",
     "playwright": "latest",
+    "prettier": "^3.10.3",
     "react-docgen": "^8.0.2",
     "storybook": "^11.0.3",
     "typescript": "~7.0.2",

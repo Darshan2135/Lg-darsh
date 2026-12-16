@@ -5,44 +5,11 @@ type NotificationBellProps = {
   onClick?: () => void;
 };
 
-export default function notificationbell({
-  count = 0,
-  onClick,
-}: NotificationBellProps) {
+export default function NotificationBell({ count = 0, onClick }: NotificationBellProps) {
   return (
-    <IconButton
-      onClick={onClick}
-      aria-label={`${count} notifications`}
-      sx={{
-        width: 40,
-        height: 40,
-        backgroundColor: "#F8F3FF",
-
-        "&:hover": {
-          backgroundColor: "#ECE2FB",
-        },
-      }}
-    >
-      <Badge
-        badgeContent={count}
-        max={99}
-        overlap="circular"
-        sx={{
-          "& .MuiBadge-badge": {
-            backgroundColor: "#F2863D",
-            color: "#FFFFFF",
-            fontSize: "10px",
-            minWidth: 16,
-            height: 16,
-          },
-        }}
-      >
-        <img
-          src={bellAsset}
-          alt=""
-          width={20}
-          height={20}
-        />
+    <IconButton onClick={onClick} aria-label={`${count} notifications`}>
+      <Badge badgeContent={count} max={99} overlap="circular">
+        <img src={bellAsset} alt="" width={20} height={20} />
       </Badge>
     </IconButton>
   );

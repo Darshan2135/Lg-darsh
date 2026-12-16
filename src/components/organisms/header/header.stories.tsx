@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import Header from "./header";
+import Header from "./Header";
 
 const meta = {
   title: "Components/Organisms/Header",
@@ -14,7 +14,7 @@ const meta = {
     userName: "Asha K.",
     initials: "AK",
     notificationCount: 3,
-    activePage: "Dashboard",
+    activePage: "None",
   },
 
   argTypes: {
@@ -34,14 +34,9 @@ const meta = {
     },
 
     activePage: {
-    control: "select",
-    options: [
-        "Dashboard",
-        "Reports",
-        "Leaderboard",
-        "Certificates",
-     ],
-  },
+      control: "select",
+      options: ["None", "Dashboard", "Reports", "Leaderboard", "Certificates"],
+    },
   },
 } satisfies Meta<typeof Header>;
 
@@ -59,8 +54,8 @@ export const ReportsActive: Story = {
 
 export const AnotherUser: Story = {
   args: {
-    userName: "Spandan G.",
-    initials: "SG",
+    userName: "Darshan",
+    initials: "DS",
     notificationCount: 5,
   },
 };

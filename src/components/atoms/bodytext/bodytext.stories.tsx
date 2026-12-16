@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import BodyText from "./bodytext";
+import BodyText from "./BodyText";
 
 const meta = {
   title: "Components/Atoms/BodyText",
@@ -29,7 +29,6 @@ export const Default: Story = {
 
 export const Description: Story = {
   args: {
-    children:
-      "Body 16 / Proza Libre Regular. Clear, plain language for every user.",
+    children: "Body 16 / Proza Libre Regular. Clear, plain language for every user.",
   },
 };

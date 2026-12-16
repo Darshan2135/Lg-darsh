@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
-import DisplayText from "./displaytext";
+import DisplayText from "./DisplayText";
 
 const meta = {
   title: "Components/Atoms/DisplayText",
@@ -20,7 +20,7 @@ const meta = {
       control: "text",
     },
   },
-} satisfies Meta<typeof DisplayText >;
+} satisfies Meta<typeof DisplayText>;
 
 export default meta;
 

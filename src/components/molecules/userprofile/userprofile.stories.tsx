@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import UserProfile from "./userprofile";
+import UserProfile from "./UserProfile";
 
 const meta = {
   title: "Components/Molecules/UserProfile",
